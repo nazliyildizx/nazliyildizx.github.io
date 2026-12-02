@@ -1,0 +1,429 @@
+/* Nazlı Zeynep Yıldız — portfolio
+   Colours, type and layout taken from the page designs in /media. */
+
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("../fonts/GlacialIndifference-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("../fonts/GlacialIndifference-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("../fonts/GlacialIndifference-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --splash: #7a0000;
+  --red: #cc0000;
+  --ink: #000;
+  --paper: #fff;
+  --link-grey: #606060;
+  --muted: #767676;
+  --rule: #b4b4b4;
+
+  --grotesk: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Glacial Indifference", "Century Gothic", "Futura", sans-serif;
+
+  /* page margins from the designs: ~8.4% left, ~6% right, rules inset 24px */
+  --gutter-l: clamp(20px, 8.4vw, 168px);
+  --gutter-r: clamp(20px, 6vw, 120px);
+  --rule-inset: clamp(0px, 1.6vw, 32px);
+  --img-gap: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter-l);
+  top: -100px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  z-index: 10;
+}
+.skip-link:focus { top: 12px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header: name + red "works" link ---------- */
+
+.site-header {
+  padding: clamp(40px, 5.5vw, 110px) var(--gutter-r) 0 var(--gutter-l);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--grotesk);
+  font-weight: 700;
+  font-size: clamp(22px, 2.05vw, 42px);
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+}
+.name a { text-decoration: none; }
+
+.nav-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--red);
+  font-size: clamp(16px, 1.15vw, 22px);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  /* keeps a 24px tap target without moving the text */
+  padding: 2px 0;
+}
+.nav-link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Two-column rows ---------- */
+
+.intro,
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+.intro {
+  padding-top: clamp(48px, 6vw, 120px);
+  padding-bottom: clamp(40px, 5vw, 96px);
+}
+
+.row {
+  position: relative;
+  padding-top: 26px;
+  padding-bottom: clamp(48px, 5vw, 96px);
+}
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--rule-inset);
+  right: var(--rule-inset);
+  border-top: 1px solid var(--rule);
+}
+
+.col-right { grid-column: 2; min-width: 0; }
+
+.label {
+  margin: 0;
+  font-family: var(--grotesk);
+  font-weight: 700;
+  font-size: clamp(17px, 1.2vw, 22px);
+  line-height: 1.25;
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(22px, 1.95vw, 40px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.project-title span { display: block; }
+
+.prose p { margin: 0 0 1.1em; }
+.prose p:last-child { margin-bottom: 0; }
+
+@media (min-width: 768px) {
+  .prose { text-align: justify; hyphens: auto; }
+}
+
+/* full-width media blocks that sit under a row's label */
+.media {
+  grid-column: 1 / -1;
+  margin-top: clamp(32px, 4vw, 72px);
+}
+.media + .media { margin-top: var(--img-gap); }
+
+.stack { display: grid; gap: var(--img-gap); }
+.stack.tight { gap: 0; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--img-gap);
+}
+
+.media a { display: block; cursor: zoom-in; }
+.media img { width: 100%; background: #eee; }
+.dark .media img { background: #111; }
+
+.caption {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Lists (team, CV) ---------- */
+
+.team-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+}
+.team-cols h3 {
+  margin: 0 0 1em;
+  font-size: 17px;
+  font-weight: 700;
+}
+.bullets { list-style: none; margin: 0 0 1.8em; padding: 0; }
+.bullets li::before { content: "• "; }
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { margin-bottom: 1.25em; line-height: 1.45; }
+.entries .when { display: block; font-style: italic; }
+.entries .what { display: block; font-weight: 700; }
+
+.edu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  line-height: 1.45;
+}
+.edu p { margin: 0; }
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: var(--img-gap);
+}
+.person-name {
+  margin: 0 0 8px;
+  font-family: var(--grotesk);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+.person p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ---------- Bottom "about" link + contact footer ---------- */
+
+.page-end {
+  padding: clamp(64px, 8vw, 160px) var(--gutter-r) 0 var(--gutter-l);
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 16px;
+  padding: clamp(48px, 5vw, 96px) var(--gutter-r) 48px var(--gutter-l);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.site-footer p { margin: 0; }
+.site-footer .social a {
+  display: inline-block;
+  font-family: var(--grotesk);
+  font-weight: 700;
+  color: var(--red);
+  padding: 2px 0;
+}
+.site-footer a { color: inherit; }
+
+/* ---------- Dark pages (Yahşibey, Camera Obscura) ---------- */
+
+.dark {
+  --ink: #fff;
+  --paper: #000;
+  --rule: #d9d9d9;
+  --muted: #a3a3a3;
+  /* a touch brighter than #cc0000 so links stay readable on black */
+  --red: #ff2a2a;
+}
+
+/* ---------- Splash ---------- */
+
+.splash {
+  background: var(--splash);
+  color: #fff;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--gutter-r) 22vh var(--gutter-l);
+}
+.splash .name { font-size: clamp(26px, 2.05vw, 42px); }
+.splash .tagline {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: clamp(17px, 1.35vw, 26px);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  padding: 2px 0;
+}
+.splash .tagline:hover { text-decoration-thickness: 2px; }
+
+/* coming-soon pages reuse the splash */
+.splash .name a { text-decoration: none; }
+.soon-title {
+  margin: clamp(20px, 2vw, 40px) 0 0;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(24px, 1.95vw, 40px);
+  line-height: 1.1;
+}
+.soon-text {
+  margin: 4px 0 clamp(20px, 2vw, 40px);
+  font-size: clamp(17px, 1.35vw, 26px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash-inner { animation: rise 900ms cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* ---------- Works index ---------- */
+
+.index {
+  padding: clamp(40px, 5.5vw, 110px) var(--gutter-r) 0 var(--gutter-l);
+}
+.index .name { margin-bottom: 14px; }
+
+.index-group { margin: 0 0 clamp(28px, 3vw, 56px); }
+.index-group h2 {
+  margin: 0 0 6px;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: clamp(19px, 1.35vw, 26px);
+  line-height: 1.3;
+}
+.index-group ul { list-style: none; margin: 0; padding: 0; }
+.index-group li a {
+  display: inline-block;
+  color: var(--link-grey);
+  font-size: clamp(17px, 1.15vw, 22px);
+  line-height: 1.3;
+  padding: 2px 0;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.index-group li a:hover { color: var(--ink); }
+.index-group .note { color: var(--muted); font-size: 0.85em; }
+
+/* ---------- Empty states (article diagrams) ---------- */
+
+.empty {
+  margin: 0;
+  padding: 28px 0;
+  border: 1px dashed var(--rule);
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Diagram on the left, its text on the right */
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: 32px;
+  row-gap: 16px;
+  align-items: start;
+}
+.diagram.is-portrait {
+  /* tall diagram: narrower image so it doesn't fill several screens */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.diagram + .diagram {
+  margin-top: clamp(48px, 5vw, 96px);
+}
+.diagram-text .prose p { font-size: 16px; }
+.diagram-slot {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 767px) {
+  .diagram,
+  .diagram.is-portrait { grid-template-columns: 1fr; }
+}
+
+.diagram-title {
+  margin: 0 0 12px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: clamp(18px, 1.3vw, 24px);
+  line-height: 1.2;
+}
+
+.article-list { list-style: none; margin: 0; padding: 0; }
+.article-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.article-list li:first-child { padding-top: 0; }
+.article-list a {
+  color: var(--link-grey);
+  font-size: 19px;
+  text-underline-offset: 3px;
+}
+.article-list a:hover { color: var(--ink); }
+.article-list .status { color: var(--muted); font-size: 15px; white-space: nowrap; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 767px) {
+  body { font-size: 16px; }
+
+  .intro, .row { grid-template-columns: 1fr; row-gap: 16px; }
+  .col-right { grid-column: 1; }
+
+  .team-cols, .edu { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 40% 1fr; gap: 16px; }
+
+  .site-footer { grid-template-columns: 1fr; }
+
+  .splash { padding-bottom: 18vh; }
+}
+
+@media (max-width: 480px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
