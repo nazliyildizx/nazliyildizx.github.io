@@ -188,6 +188,15 @@ a:focus-visible {
 .media img { width: 100%; background: #eee; }
 .dark .media img { background: #111; }
 
+/* Film: centred on the page itself (the side margins differ, so shift by half the difference) */
+.film {
+  justify-self: center;
+  width: min(1100px, 100%);
+  transform: translateX(calc((var(--gutter-r) - var(--gutter-l)) / 2));
+  text-align: center;
+}
+.film video { width: 100%; margin: 0 auto; }
+
 .caption {
   margin: 10px 0 0;
   font-size: 15px;
